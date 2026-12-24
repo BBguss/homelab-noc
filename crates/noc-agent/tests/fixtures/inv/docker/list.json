@@ -1,0 +1,17 @@
+[
+  {"Id":"1111aaaa00010000000000000000000000000000000000000000000000000000","Names":["/uptime-kuma"],"Image":"louislam/uptime-kuma:1","State":"running","Status":"Up 4 hours (healthy)",
+   "Ports":[{"IP":"0.0.0.0","PrivatePort":3001,"PublicPort":3001,"Type":"tcp"},{"IP":"::","PrivatePort":3001,"PublicPort":3001,"Type":"tcp"}],
+   "Labels":{"com.docker.compose.project":"monitoring","com.docker.compose.service":"uptime-kuma"}},
+  {"Id":"2222bbbb00020000000000000000000000000000000000000000000000000000","Names":["/db_postgres.1.abcdefghijklmnopqrstuvwxy"],"Image":"postgres:16","State":"running","Status":"Up 2 weeks",
+   "Ports":[{"IP":"","PrivatePort":5432,"Type":"tcp"}],
+   "Labels":{"com.docker.swarm.service.name":"db_postgres","com.docker.swarm.task.name":"db_postgres.1.abcdefghijklmnopqrstuvwxy"}},
+  {"Id":"3333cccc00030000000000000000000000000000000000000000000000000000","Names":["/jellyfin"],"Image":"jellyfin/jellyfin:latest","State":"running","Status":"Up 3 days (unhealthy)",
+   "Ports":[{"IP":"192.0.2.10","PrivatePort":8096,"PublicPort":8096,"Type":"tcp"},{"IP":"127.0.0.1","PrivatePort":8920,"PublicPort":8920,"Type":"tcp"},{"IP":"::","PrivatePort":1900,"PublicPort":1900,"Type":"udp"},{"IP":"192.0.2.10","PrivatePort":8096,"PublicPort":8096,"Type":"tcp"}],
+   "Labels":{}},
+  {"Id":"4444dddd00040000000000000000000000000000000000000000000000000000","Names":["/worker"],"Image":"example/worker:2.1","State":"exited","Status":"Exited (137) 2 days ago",
+   "Ports":[],"Labels":{"com.docker.compose.project":"jobs"}},
+  {"Id":"5555eeee00050000000000000000000000000000000000000000000000000000","Names":["/flaky"],"Image":"example/flaky:0.3","State":"restarting","Status":"Restarting (1) 5 seconds ago",
+   "Ports":[{"IP":"","PrivatePort":8080,"Type":"tcp"}],"Labels":{"com.docker.compose.project":""}},
+  {"Id":"6666ffff00060000000000000000000000000000000000000000000000000000","Names":["/app-starting"],"Image":"example/app:1.0","State":"running","Status":"Up 3 seconds (health: starting)",
+   "Ports":null,"Labels":null}
+]

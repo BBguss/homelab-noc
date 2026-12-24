@@ -1,0 +1,23 @@
+[Unit]
+Description=NOC hub (dashboard + ingest) :5195
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=noc
+Group=noc
+ExecStart=/usr/local/bin/noc hub --listen :5195 --data /var/lib/noc --agent-token-file /etc/noc/agent.token --login-key-file /etc/noc/login.key --ignore-units motd-news.service,apport-autoreport.service
+Restart=always
+RestartSec=3
+StateDirectory=noc
+StateDirectoryMode=0750
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

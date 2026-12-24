@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- macOS: sudo cp deploy/com.noc.watch.plist /Library/LaunchDaemons/
+     sudo launchctl bootstrap system /Library/LaunchDaemons/com.noc.watch.plist
+     Config: /etc/noc/watch.json (owner root, mode 0600). -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.noc.watch</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/local/bin/noc</string>
+    <string>watch</string>
+    <string>--config</string>
+    <string>/etc/noc/watch.json</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>StandardErrorPath</key><string>/var/log/noc-watch.log</string>
+  <key>StandardOutPath</key><string>/var/log/noc-watch.log</string>
+</dict>
+</plist>

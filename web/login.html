@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOC</title>
+<script src="/theme-init.js"></script>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body class="login-page">
+<div class="screen"><div class="box">
+  <div class="brand"><i></i>homelab-noc</div>
+  <!-- One of the three forms is shown by login.js after GET /api/auth/state. -->
+  <form id="setup" autocomplete="off" hidden>
+    <h3 data-i18n="login.setup.title">Set up NOC</h3>
+    <p data-i18n="login.setup.sub">Choose the admin password for this dashboard.</p>
+    <label class="field"><span data-i18n="login.setup.code">Setup code</span>
+      <input id="s-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
+    <p class="hint" data-i18n="login.setup.code.hint">Shown in the hub log, or run sudo noc setup-code on the hub.</p>
+    <label class="field"><span data-i18n="login.setup.password">New password (at least 10 characters)</span>
+      <input id="s-pw" type="password" autocomplete="new-password" minlength="10" required></label>
+    <label class="field"><span data-i18n="login.setup.confirm">Repeat password</span>
+      <input id="s-pw2" type="password" autocomplete="new-password" minlength="10" required></label>
+    <label class="field"><span data-i18n="login.setup.pin">PIN for the local network (optional, 6 digits)</span>
+      <input id="s-pin" class="pin-input" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off"></label>
+    <button class="btn pri" type="submit" data-i18n="login.setup.submit">Save and sign in</button>
+  </form>
+  <form id="pw" hidden>
+    <label class="field"><span data-i18n="login.password">Password</span>
+      <input id="p" name="password" type="password" autocomplete="current-password" required spellcheck="false"></label>
+    <button class="btn pri" type="submit" data-i18n="login.submit">Sign in</button>
+    <button class="btn link" type="button" id="to-pin" data-i18n="login.use_pin" hidden>Use PIN instead</button>
+  </form>
+  <form id="pinf" autocomplete="off" hidden>
+    <label class="field"><span data-i18n="login.pin.hint">Enter your 6-digit PIN</span>
+      <input id="pin" class="pin-input" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required></label>
+    <button class="btn pri" type="submit" data-i18n="login.submit">Sign in</button>
+    <button class="btn link" type="button" id="to-pw" data-i18n="login.use_password">Use password instead</button>
+  </form>
+  <p id="err" class="login-err" role="alert" hidden></p>
+</div></div>
+<script type="module" src="/login.js"></script>
+</body>
+</html>

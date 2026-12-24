@@ -1,0 +1,39 @@
+gui/501/org.example.host = {
+	active count = 0
+	path = /Library/LaunchAgents/org.example.host.plist
+	type = LaunchAgent
+	state = not running
+
+	program = /opt/example/bin/host
+	arguments = {
+		/opt/example/bin/host
+	}
+
+	inherited environment = {
+		SSH_AUTH_SOCK => /private/tmp/launchd/Listeners
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	domain = gui/501
+	minimum runtime = 10
+	exit timeout = 5
+	runs = 1
+	last exit code = 255
+
+	resource coalition = {
+		ID = 18016
+		type = resource
+		state = active
+		active count = 1
+		name = org.example.host
+	}
+
+	spawn type = daemon (3)
+	jetsam priority = 40
+	jetsamproperties category = daemon
+
+	properties = runatload | inferred program | managed LWCR | has LWCR
+}

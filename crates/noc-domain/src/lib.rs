@@ -1,0 +1,25 @@
+//! Pure domain core of noc-rs: no I/O, no clocks, no async.
+pub mod action;
+pub mod alert;
+pub mod alertlog;
+pub mod autofold;
+pub mod autologin;
+pub mod capacity;
+pub mod classify;
+pub mod downtime;
+pub mod event;
+pub mod flap;
+pub mod fold;
+pub mod hw;
+pub mod incident;
+pub mod inv;
+pub mod maintenance;
+pub mod memwatch;
+pub mod model;
+pub mod noise;
+pub mod report;
+pub mod severity;
+pub mod smarttrend;
+pub mod timefmt;
+pub mod ups;
+pub mod watch;

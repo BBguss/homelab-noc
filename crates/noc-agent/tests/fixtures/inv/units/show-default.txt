@@ -1,0 +1,7 @@
+Id=cron.service
+NRestarts=2
+StateChangeTimestamp=Tue 2026-11-03 11:12:29 UTC
+
+Id=alsa-state.service
+NRestarts=0
+StateChangeTimestamp=n/a

@@ -1,0 +1,3 @@
+{"read":"2026-11-17T12:00:00.000000000Z",
+ "cpu_stats":{"cpu_usage":{"total_usage":2000000000,"percpu_usage":[500000000,500000000,500000000,500000000]},"system_cpu_usage":900000000000},
+ "memory_stats":{"usage":209715200,"limit":536870912,"stats":{"cache":52428800,"total_inactive_file":41943040,"rss":150000000}}}

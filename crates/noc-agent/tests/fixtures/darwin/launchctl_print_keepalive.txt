@@ -1,0 +1,40 @@
+system/org.example.daemon = {
+	active count = 0
+	path = /Library/LaunchDaemons/org.example.daemon.plist
+	type = LaunchDaemon
+	state = running
+
+	program = /opt/example/bin/daemon
+	arguments = {
+		/opt/example/bin/daemon
+	}
+
+	inherited environment = {
+		SSH_AUTH_SOCK => /private/tmp/launchd/Listeners
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	domain = system
+	minimum runtime = 10
+	exit timeout = 5
+	runs = 1
+	pid = 288
+	last exit code = (never exited)
+
+	resource coalition = {
+		ID = 18016
+		type = resource
+		state = active
+		active count = 1
+		name = org.example.daemon
+	}
+
+	spawn type = daemon (3)
+	jetsam priority = 40
+	jetsamproperties category = daemon
+
+	properties = keepalive | runatload | inferred program | managed LWCR | has LWCR
+}

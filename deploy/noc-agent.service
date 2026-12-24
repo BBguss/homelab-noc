@@ -1,0 +1,18 @@
+[Unit]
+Description=NOC agent (metrics + journal -> hub)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=@USER@
+Group=@USER@
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/usr/local/bin/noc agent --hub @HUB@ --token-file /etc/noc/agent.token --host @HOST@ @IDENT@
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+Nice=5
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target

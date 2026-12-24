@@ -1,0 +1,5 @@
+root:x:0:0:root:/root:/bin/bash
+forge:x:1000:1000:forge:/home/forge:/bin/bash
+nmd:x:1001:1001::/var/lib/nmd:/usr/sbin/nologin
+# comment line
+broken

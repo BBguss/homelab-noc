@@ -1,0 +1,13 @@
+[graph]
+targets = []
+
+[advisories]
+version = 2
+
+[licenses]
+version = 2
+unused-allowed-license = "allow"
+allow = ["MIT", "0BSD", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Unicode-3.0", "Zlib", "CDLA-Permissive-2.0"]
+
+[bans]
+multiple-versions = "warn"

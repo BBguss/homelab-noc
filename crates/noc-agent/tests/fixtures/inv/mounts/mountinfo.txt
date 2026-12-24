@@ -1,0 +1,16 @@
+27 33 0:24 / /sys rw,nosuid,nodev,noexec,relatime shared:7 - sysfs sysfs rw
+28 33 0:25 / /proc rw,nosuid,nodev,noexec,relatime shared:13 - proc proc rw
+29 33 0:7 / /dev rw,nosuid,relatime shared:2 - devtmpfs udev rw,size=14392784k,mode=755,inode64
+31 33 0:27 / /run rw,nosuid,nodev,noexec,relatime shared:5 - tmpfs tmpfs rw,size=3272868k,mode=755,inode64
+33 1 259:2 / / rw,relatime shared:1 - ext4 /dev/nvme0n1p2 rw,errors=remount-ro
+52 33 7:0 / /snap/core22/2955 ro,nodev,relatime shared:46 - squashfs /dev/loop0 ro,errors=continue
+70 33 259:1 / /boot/efi rw,relatime shared:64 - vfat /dev/nvme0n1p1 rw,fmask=0077,dmask=0077,codepage=437,iocharset=iso8859-1
+71 33 8:17 / /media/usb rw,relatime shared:65 - vfat /dev/sdb1 rw,fmask=0022
+72 33 0:45 / /mnt/share rw,relatime shared:66 - nfs4 192.0.2.10:/volume1/share rw,vers=4.1,rsize=131072,wsize=131072,proto=tcp,addr=192.0.2.10
+73 33 0:46 / /var/lib/docker/overlay2/abc123/merged rw,relatime - overlay overlay rw,lowerdir=/x,upperdir=/y,workdir=/z
+74 33 8:33 /srv/data /srv/data rw,relatime shared:1 - ext4 /dev/sdc1 rw,errors=remount-ro
+75 33 8:33 /srv/data /home/user/data-bind rw,relatime shared:1 - ext4 /dev/sdc1 rw,errors=remount-ro
+76 33 8:1 / /mnt/My\040Disk rw,relatime shared:67 - ext4 /dev/sda1 rw
+77 33 0:47 / /mnt/smb rw,relatime shared:68 - cifs //198.51.100.5/files rw,vers=3.1.1
+78 33 0:48 / /tmp rw,nosuid,nodev shared:69 - tmpfs tmpfs rw
+79 33 0:49 / /srv/pool rw,relatime shared:70 - zfs tank/pool rw,xattr,noacl

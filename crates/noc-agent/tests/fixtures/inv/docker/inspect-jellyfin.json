@@ -1,0 +1,1 @@
+{"Id":"3333cccc00030000000000000000000000000000000000000000000000000000","RestartCount":0,"State":{"Status":"x","OOMKilled":false,"ExitCode":0,"StartedAt":"2026-11-10T08:15:30.25Z","FinishedAt":"0001-01-01T00:00:00Z","Health":{"Status":"unhealthy","FailingStreak":3}},"HostConfig":{"Memory":0}}

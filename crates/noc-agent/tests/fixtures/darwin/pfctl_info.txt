@@ -1,0 +1,27 @@
+No ALTQ support in kernel
+ALTQ related functions disabled
+Status: Enabled for 0 days 01:09:48           Debug: Urgent
+
+State Table                          Total             Rate
+  current entries                      217               
+  searches                         1708934          408.1/s
+  inserts                            13618            3.3/s
+  removals                           13401            3.2/s
+Counters
+  match                              59984           14.3/s
+  bad-offset                             0            0.0/s
+  fragment                               0            0.0/s
+  short                                  0            0.0/s
+  normalize                              0            0.0/s
+  memory                                 0            0.0/s
+  bad-timestamp                          0            0.0/s
+  congestion                             0            0.0/s
+  ip-option                              3            0.0/s
+  proto-cksum                         2768            0.7/s
+  state-mismatch                         6            0.0/s
+  state-insert                           0            0.0/s
+  state-limit                            0            0.0/s
+  src-limit                              0            0.0/s
+  synproxy                               0            0.0/s
+  dummynet                               0            0.0/s
+  invalid-port                           0            0.0/s

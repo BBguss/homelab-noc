@@ -1,0 +1,5 @@
+ 3135 488208 alice            /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
+37803 160912 alice            agy
+  288 151664 root             /Applications/Cloudflare WARP.app/Contents/Resources/CloudflareWARP
+48087  46304 _mds_stores      /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+  412      0 root             (zombie)

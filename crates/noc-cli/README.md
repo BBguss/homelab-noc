@@ -1,0 +1,1 @@
+Composition root and the noc binary, with subcommands hub, agent and version. It reads secrets (at least 16 characters, never echoed), wires the JSONL store, app and web adapter, runs the eval, ping and prune timers, and starts the agent. Release builds for musl targets use cargo zigbuild; see scripts/zig-cc-aarch64.sh for the aarch64 linker workaround.

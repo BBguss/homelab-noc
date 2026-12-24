@@ -1,0 +1,1 @@
+Phase-0 filesystem adapters for the noc-app ports: a per-day events-YYYY-MM-DD.jsonl log (mode 0640, last line per id wins, bad lines skipped with a warning) and the alerts.json store. Both match the Go v1.1.1 file formats. Phase 1 replaces this crate with a SQLite store.

@@ -1,0 +1,6 @@
+target/
+testdata-private/
+.superpowers/
+__pycache__/
+.claude/worktrees/
+.intentionally-empty-file.o

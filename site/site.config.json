@@ -1,0 +1,9 @@
+{
+  "name": "NOC",
+  "url": "https://noc.kroombox.online",
+  "published": true,
+  "signInUrl": "/login",
+  "repoUrl": "https://github.com/BBguss/homelab-noc",
+  "releaseUrl": null,
+  "contactEmail": "mbagusburhan20@gmail.com"
+}

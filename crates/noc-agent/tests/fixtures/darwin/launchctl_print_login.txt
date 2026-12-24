@@ -1,0 +1,51 @@
+gui/501/org.example.login = {
+	active count = 0
+	path = /Library/LaunchAgents/org.example.login.plist
+	type = LaunchAgent
+	state = spawn scheduled
+
+	program = /opt/example/bin/updater
+	arguments = {
+		/opt/example/bin/updater
+	}
+
+	inherited environment = {
+		SSH_AUTH_SOCK => /private/tmp/launchd/Listeners
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	domain = gui/501
+	minimum runtime = 10
+	exit timeout = 5
+	runs = 1
+	last exit code = 78: EX_CONFIG
+
+	event triggers = {
+		org.example.login => {
+			keepalive = 0
+			service = org.example.login
+			stream = com.apple.launchd.helper
+			monitor = com.apple.UserEventAgent-Aqua
+			descriptor = {
+				"SkipImmediatePoll" => false
+			}
+		}
+	}
+
+	resource coalition = {
+		ID = 18016
+		type = resource
+		state = active
+		active count = 1
+		name = org.example.login
+	}
+
+	spawn type = daemon (3)
+	jetsam priority = 40
+	jetsamproperties category = daemon
+
+	properties = runatload | penalty box | inferred program | untrusted | managed LWCR | has LWCR
+}

@@ -1,0 +1,4 @@
+{"Self":{"HostName":"host-a","TailscaleIPs":["192.0.2.1","fd7a:115c:a1e0::1"]},
+ "Peer":{"k1":{"HostName":"host-z","OS":"linux","TailscaleIPs":["192.0.2.2"],"Online":true,"CurAddr":"203.0.113.7:41641","Relay":""},
+ "k2":{"HostName":"host-c","OS":"android","TailscaleIPs":["192.0.2.3"],"Online":false,"CurAddr":"","Relay":"sin"},
+ "k3":{"HostName":"host-b","OS":"windows","TailscaleIPs":[],"Online":true,"CurAddr":"","Relay":"sin"}}}

@@ -1,0 +1,23 @@
+{
+  "json_format_version": [1, 0],
+  "smartctl": {"version": [7, 4], "exit_status": 0},
+  "device": {"name": "/dev/sdb", "info_name": "/dev/sdb [SAT]", "type": "sat", "protocol": "ATA"},
+  "model_name": "Example HDD 8TB",
+  "serial_number": "SN0000000008",
+  "firmware_version": "EX01",
+  "user_capacity": {"blocks": 15628053168, "bytes": 8001563222016},
+  "rotation_rate": 7200,
+  "smart_status": {"passed": true},
+  "ata_smart_attributes": {
+    "revision": 16,
+    "table": [
+      {"id": 5, "name": "Reallocated_Sector_Ct", "value": 100, "worst": 100, "thresh": 5, "raw": {"value": 0, "string": "0"}},
+      {"id": 9, "name": "Power_On_Hours", "value": 97, "worst": 97, "thresh": 0, "raw": {"value": 23001, "string": "23001"}},
+      {"id": 194, "name": "Temperature_Celsius", "value": 125, "worst": 100, "thresh": 0, "raw": {"value": 158914297894, "string": "38 (Min/Max 20/45)"}},
+      {"id": 197, "name": "Current_Pending_Sector", "value": 100, "worst": 100, "thresh": 0, "raw": {"value": 2, "string": "2"}},
+      {"id": 198, "name": "Offline_Uncorrectable", "value": 100, "worst": 100, "thresh": 0, "raw": {"value": 1, "string": "1"}}
+    ]
+  },
+  "power_on_time": {"hours": 23001},
+  "temperature": {"current": 38}
+}

@@ -1,0 +1,2 @@
+PM2 warning: current process list is not synchronized
+[{"name":"web-b","pid":4242,"monit":{"memory":52428800,"cpu":1.5},"pm2_env":{"status":"online","restart_time":3,"pm_uptime":1700000000000}},{"name":"api-a","pid":0,"monit":{"memory":0,"cpu":0},"pm2_env":{"status":"stopped","restart_time":0,"pm_uptime":1690000000000}}]

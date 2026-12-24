@@ -1,0 +1,1 @@
+Hub use cases (start, ingest, eval, prune, snapshot, events for a day) built on the domain core. It defines the ports it needs, EventLog, AlertStore and Bus, and does no I/O of its own. The hub is not internally synchronized; wrap it in Arc<Mutex<Hub>>.

@@ -1,0 +1,60 @@
+{
+   "data": {
+      "packages": [
+         {
+            "additional": {
+               "install_type": "",
+               "status": "stop",
+               "status_code": 1,
+               "status_description": "retrieve from status script, the script status is not 0 but the unit is active, it is possible that package encounters an error after started",
+               "status_origin": "stop"
+            },
+            "id": "ContainerManager",
+            "name": "Container Manager",
+            "timestamp": 1797938402046,
+            "version": "24.0.2-1543"
+         },
+         {
+            "additional": {
+               "install_type": "",
+               "status": "stop",
+               "status_code": 273,
+               "status_description": "translate from systemd status",
+               "status_origin": "stop"
+            },
+            "id": "DNSServer",
+            "name": "DNS Server",
+            "timestamp": 1797938402046,
+            "version": "9.16.34-6205"
+         },
+         {
+            "additional": {
+               "install_type": "",
+               "status": "running",
+               "status_code": 0,
+               "status_description": "retrieve from status script",
+               "status_origin": "running"
+            },
+            "id": "Git",
+            "name": "Git Server",
+            "timestamp": 1797938402046,
+            "version": "2.39.1-1079"
+         },
+         {
+            "additional": {
+               "install_type": "",
+               "status": "stopped_by_dep_limit",
+               "status_code": 307,
+               "status_description": "failed to remain running state due to dependee stopped",
+               "status_origin": "stopped_by_dep_limit"
+            },
+            "id": "Spreadsheet",
+            "name": "Synology Office",
+            "timestamp": 1797938402046,
+            "version": "3.7.2-22592"
+         }
+      ]
+   },
+   "httpd_restart": false,
+   "success": true
+}

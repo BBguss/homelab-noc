@@ -1,0 +1,18 @@
+[package]
+name = "noc-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+noc-domain = { path = "../noc-domain" }
+noc-proto = { path = "../noc-proto" }
+anyhow.workspace = true
+tracing.workspace = true
+jiff.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

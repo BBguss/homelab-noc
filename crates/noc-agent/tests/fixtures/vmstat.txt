@@ -1,0 +1,5 @@
+nr_free_pages 128000
+nr_zone_inactive_anon 4000
+pgmajfault 123456
+oom_kill 7
+oom_kill_extra 99

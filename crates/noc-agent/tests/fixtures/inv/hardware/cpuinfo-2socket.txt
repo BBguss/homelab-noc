@@ -1,0 +1,23 @@
+processor	: 0
+model name	: Intel(R) Xeon(R) CPU E5-2650 v2 @ 2.60GHz
+physical id	: 0
+cpu cores	: 2
+cpu MHz		: 2000.000
+
+processor	: 1
+model name	: Intel(R) Xeon(R) CPU E5-2650 v2 @ 2.60GHz
+physical id	: 0
+cpu cores	: 2
+cpu MHz		: 2200.000
+
+processor	: 2
+model name	: Intel(R) Xeon(R) CPU E5-2650 v2 @ 2.60GHz
+physical id	: 1
+cpu cores	: 2
+cpu MHz		: 2400.000
+
+processor	: 3
+model name	: Intel(R) Xeon(R) CPU E5-2650 v2 @ 2.60GHz
+physical id	: 1
+cpu cores	: 2
+cpu MHz		: 2600.000

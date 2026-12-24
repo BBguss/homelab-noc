@@ -1,0 +1,17 @@
+Personalities : [raid1] [raid0] 
+md3 : active raid1 sata3p5[0]
+      2919539584 blocks super 1.2 [1/1] [U]
+      
+md2 : active raid0 sata1p3[0] sata2p3[1]
+      19511425024 blocks super 1.2 64k chunks [2/2] [UU]
+      
+md4 : active raid1 nvme0n1p3[0]
+      489383232 blocks super 1.2 [1/1] [U]
+      
+md1 : active raid1 sata3p2[0] sata1p2[2] sata2p2[1]
+      2097088 blocks [4/3] [UUU_]
+      
+md0 : active raid1 sata3p1[0] sata1p1[2] sata2p1[1]
+      8388544 blocks [4/3] [UUU_]
+      
+unused devices: <none>

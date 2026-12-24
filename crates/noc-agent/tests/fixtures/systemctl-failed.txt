@@ -1,0 +1,2 @@
+foo.service loaded failed failed Foo daemon
+bar.mount loaded failed failed Bar

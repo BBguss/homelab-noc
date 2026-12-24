@@ -1,0 +1,9 @@
+Name:	llama-server
+Umask:	0022
+State:	S (sleeping)
+Tgid:	4242
+Pid:	4242
+PPid:	1
+Uid:	1001	1001	1001	1001
+Gid:	1001	1001	1001	1001
+VmRSS:	12884901 kB

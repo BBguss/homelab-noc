@@ -1,0 +1,53 @@
+[package]
+name = "noc-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "noc"
+path = "src/main.rs"
+
+[features]
+default = ["hub"]
+# The hub (HTTP API, dashboard, journal). Agent-only builds (macOS, Windows) leave it out:
+# `--no-default-features`.
+hub = ["dep:noc-app", "dep:noc-store-jsonl", "dep:noc-web", "dep:ipnet", "dep:axum"]
+
+[dependencies]
+noc-domain = { path = "../noc-domain" }
+noc-proto = { path = "../noc-proto" }
+noc-app = { path = "../noc-app", optional = true }
+noc-store-jsonl = { path = "../noc-store-jsonl", optional = true }
+noc-web = { path = "../noc-web", optional = true }
+noc-agent = { path = "../noc-agent" }
+anyhow.workspace = true
+tracing.workspace = true
+jiff.workspace = true
+sha2 = "0.10"
+clap = { version = "4", features = ["derive"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+ipnet = { version = "2", optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "signal"] }
+tracing-subscriber = { version = "0.3", default-features = false, features = ["env-filter", "fmt", "ansi"] }
+axum = { version = "0.8", default-features = false, features = ["tokio", "http1"], optional = true }
+
+[dev-dependencies]
+assert_cmd = "2"
+tempfile = "3"
+tokio = { version = "1", features = ["rt", "macros", "time", "net"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde_json = "1"
+jiff.workspace = true
+
+[lints]
+workspace = true
+
+[target."cfg(windows)".dependencies]
+windows-service = "0.8.1"
+
+# `noc watch` sends through the hub's notification channels; agent-only builds have it too.
+[target."cfg(unix)".dependencies]
+noc-notify = { path = "../noc-notify" }

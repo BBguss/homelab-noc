@@ -1,0 +1,44 @@
+gui/501/org.example.tunnel = {
+	active count = 0
+	path = /Library/LaunchAgents/org.example.tunnel.plist
+	type = LaunchAgent
+	state = spawn scheduled
+
+	program = /opt/example/bin/tunnel
+	arguments = {
+		/opt/example/bin/tunnel
+	}
+
+	inherited environment = {
+		SSH_AUTH_SOCK => /private/tmp/launchd/Listeners
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	domain = gui/501
+	minimum runtime = 10
+	exit timeout = 5
+	runs = 14599
+	pended nondemand spawn = semaphore
+	last exit code = 1
+
+	semaphores = {
+		successful exit => 0
+	}
+
+	resource coalition = {
+		ID = 18016
+		type = resource
+		state = active
+		active count = 1
+		name = org.example.tunnel
+	}
+
+	spawn type = daemon (3)
+	jetsam priority = 40
+	jetsamproperties category = daemon
+
+	properties = runatload | inferred program | managed LWCR | has LWCR
+}

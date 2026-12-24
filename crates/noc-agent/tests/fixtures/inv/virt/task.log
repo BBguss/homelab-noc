@@ -1,0 +1,17 @@
+INFO: starting new backup job: vzdump --all 1 --storage local --mode snapshot --quiet 1
+INFO: Starting Backup of VM 100 (qemu)
+INFO: Backup started at 2026-12-05 03:00:02
+INFO: status = running
+INFO: VM Name: ERROR: Backup of VM 200 failed - not really
+INFO: creating vzdump archive '/var/lib/vz/dump/vzdump-qemu-100-2026_12_05-03_00_02.vma.zst'
+INFO:   3% (2.1 GiB of 60.0 GiB) in 3s, read: 712.5 MiB/s, write: 250.1 MiB/s
+INFO: Finished Backup of VM 100 (00:01:32)
+INFO: Backup finished at 2026-12-05 03:01:34
+INFO: Starting Backup of VM 101 (qemu)
+INFO: Backup started at 2026-12-05 03:01:34
+ERROR: Backup of VM 101 failed - no space left on device
+INFO: Failed at 2026-12-05 03:01:40
+INFO: Starting Backup of VM 200 (lxc)
+INFO: Finished Backup of VM 200 (00:00:12)
+INFO: Backup job finished with errors
+TASK ERROR: job errors

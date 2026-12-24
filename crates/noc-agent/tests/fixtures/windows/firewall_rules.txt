@@ -1,0 +1,10 @@
+v2.33|Action=Allow|Active=TRUE|Dir=In|Protocol=6|LPort=3389|App=%SystemRoot%\system32\svchost.exe|Svc=termservice|Name=@FirewallAPI.dll,-28775|
+v2.33|Action=Allow|Active=TRUE|Dir=In|Protocol=6|LPort=22|Name=OpenSSH SSH Server (sshd)|
+v2.33|Action=Allow|Active=TRUE|Dir=In|Protocol=6|LPort=80|LPort=443|RA4=192.0.2.0/24|Name=Web|
+v2.33|Action=Block|Active=TRUE|Dir=In|Protocol=17|LPort=5353|RA6=fe80::/64|Name=mDNS block v6|
+v2.33|Action=Allow|Active=TRUE|Dir=In|App=C:\Program Files\Example\example.exe|Name=Example app|
+v2.33|Action=Allow|Active=TRUE|Dir=In|Protocol=1|ICMP4=8:*|Name=Ping|
+v2.33|Action=Allow|Active=FALSE|Dir=In|Protocol=6|LPort=445|Name=SMB (disabled)|
+v2.33|Action=Allow|Active=TRUE|Dir=Out|Protocol=6|RPort=443|Name=Outbound web|
+v2.33|Action=Allow|Active=TRUE|Dir=In|Protocol=6|LPort=22|Name=OpenSSH duplicate|
+garbage line

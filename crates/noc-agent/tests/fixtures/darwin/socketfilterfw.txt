@@ -1,0 +1,20 @@
+Firewall is disabled. (State = 0)
+Firewall stealth mode is off
+Firewall has block all state set to disabled.
+Total number of apps = 8 
+1 : /usr/local/libexec/remotepairingdeviced 
+             (Allow incoming connections)
+2 : /usr/libexec/remoted 
+             (Allow incoming connections)
+3 : /usr/bin/python3 
+             (Allow incoming connections)
+4 : /usr/bin/ruby 
+             (Allow incoming connections)
+5 : /usr/sbin/cupsd 
+             (Allow incoming connections)
+6 : /usr/libexec/sharingd 
+             (Allow incoming connections)
+7 : /usr/libexec/sshd-keygen-wrapper 
+             (Allow incoming connections)
+8 : /usr/sbin/smbd 
+             (Allow incoming connections)

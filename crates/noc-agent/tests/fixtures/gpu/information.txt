@@ -1,0 +1,10 @@
+Model: 		 NVIDIA GeForce GTX 1070
+IRQ:   		 74
+GPU UUID: 	 GPU-00000000-0000-0000-0000-000000000000
+Video BIOS: 	 86.04.50.00.2a
+Bus Type: 	 PCI
+DMA Size: 	 47 bits
+DMA Mask: 	 0x7fffffffffff
+Bus Location: 	 0000:01:00.0
+Device Minor: 	 0
+GPU Excluded:	 No

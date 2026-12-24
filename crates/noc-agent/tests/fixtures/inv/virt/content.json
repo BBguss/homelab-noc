@@ -1,0 +1,4 @@
+[{"content":"backup","ctime":1796439602,"format":"vma.zst","size":123,"subtype":"qemu","vmid":100,"volid":"local:backup/vzdump-qemu-100-2026_12_05-03_00_02.vma.zst"},
+{"content":"backup","ctime":1795834802,"format":"vma.zst","size":123,"subtype":"qemu","vmid":100,"volid":"local:backup/vzdump-qemu-100-2026_11_28-03_00_02.vma.zst"},
+{"content":"backup","ctime":1796439700,"format":"tar.zst","size":123,"subtype":"lxc","vmid":"200","volid":"local:backup/vzdump-lxc-200-2026_12_05-03_01_40.tar.zst"},
+{"content":"backup","ctime":1796439700,"format":"tar","size":1,"volid":"local:backup/odd.tar"}]

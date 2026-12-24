@@ -1,0 +1,3 @@
+/dev/mapper/cachedev_2 /volume1 normal not-building loc-internal cnr-internal
+/dev/mapper/cachedev_1 /volume2 normal not-building loc-internal cnr-internal
+/dev/mapper/cachedev_0 /volume3 normal not-building loc-internal cnr-internal

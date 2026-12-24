@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOC</title>
+<script src="/theme-init.js"></script>
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/vendor/uPlot.min.css">
+</head>
+<body>
+<div class="shell">
+<nav class="side" id="nav">
+  <div class="brand"><i></i>homelab-noc</div>
+  <a href="#overview" data-nav="overview"><span data-i18n="nav.overview">Overview</span></a>
+  <a href="#hosts" data-nav="hosts"><span data-i18n="nav.hosts">Hosts</span><span class="badge" data-badge="hosts" hidden></span></a>
+  <a href="#events" data-nav="events"><span data-i18n="nav.events">Events</span></a>
+  <a href="#alerts" data-nav="alerts"><span data-i18n="nav.alerts">Alerts</span><span class="badge" data-badge="alerts" hidden></span></a>
+  <a href="#report" data-nav="report"><span data-i18n="nav.report">Daily report</span></a>
+  <div class="grp" data-i18n="nav.area">Per area</div>
+  <a href="#services" data-nav="services"><span data-i18n="nav.services">Services</span><span class="badge" data-badge="services" hidden></span></a>
+  <a href="#security" data-nav="security"><span data-i18n="nav.security">Security</span><span class="badge" data-badge="security" hidden></span></a>
+  <a href="#network" data-nav="network"><span data-i18n="nav.network">Network</span><span class="badge" data-badge="network" hidden></span></a>
+  <a href="#hardware" data-nav="hardware"><span data-i18n="nav.hardware">Hardware</span></a>
+  <a href="#storage" data-nav="storage"><span data-i18n="nav.storage">Storage</span></a>
+  <a href="#backups" data-nav="backups"><span data-i18n="nav.backups">Backups</span></a>
+  <div class="grp" data-i18n="nav.admin">Admin</div>
+  <a href="#coverage" data-nav="coverage"><span data-i18n="nav.coverage">Data coverage</span></a>
+  <a href="#access" data-nav="access"><span data-i18n="nav.access">Access &amp; agents</span></a>
+  <a href="#notify" data-nav="notify"><span data-i18n="nav.notify">Notifications</span></a>
+  <div class="side-foot"><a href="/api/logout" data-i18n="nav.signout">Sign out</a></div>
+</nav>
+<main id="main"><div class="view">
+  <header class="topbar">
+    <h1 id="title"></h1>
+    <div class="live">
+      <a id="urgent" class="urg" href="#alerts" hidden></a>
+      <span id="live" class="link connecting"><span class="dot"></span><span id="live-text"></span></span>
+      <span class="mono" id="clock"></span>
+      <button class="btn sm" type="button" id="theme-btn" data-i18n-title="theme.label"></button>
+      <button class="btn sm" type="button" id="lang-btn" data-i18n-title="lang.label"></button>
+      <a class="btn sm signout" href="/api/logout" data-i18n="nav.signout">Sign out</a>
+    </div>
+  </header>
+  <div id="maint"></div>
+  <div id="page"></div>
+</div></main>
+<aside class="rail" id="rail" aria-label="Live log"></aside>
+<div class="insp-bg" id="insp-bg" data-insp-close></div>
+<aside class="insp" id="insp" aria-label="Detail"></aside>
+</div>
+<script src="/vendor/uPlot.iife.min.js"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

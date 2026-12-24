@@ -1,0 +1,19 @@
+{
+  "critical_warning" : 0,
+  "temperature" : 313,
+  "avail_spare" : 100,
+  "spare_thresh" : 10,
+  "percent_used" : 3,
+  "data_units_read" : 1600712,
+  "data_units_written" : 512012,
+  "host_read_commands" : 79874180,
+  "host_write_commands" : 61255589,
+  "controller_busy_time" : 37,
+  "power_cycles" : 55,
+  "power_on_hours" : 10035,
+  "unsafe_shutdowns" : 27,
+  "media_errors" : 0,
+  "num_err_log_entries" : 13760,
+  "warning_temp_time" : 0,
+  "critical_comp_time" : 0
+}

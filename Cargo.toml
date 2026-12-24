@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "2.0.0-alpha.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/BBguss/homelab-noc"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+jiff = "0.2"
+anyhow = "1"
+tracing = { version = "0.1", default-features = false, features = ["std"] }
+
+[workspace.lints.clippy]
+all = "warn"
+
+[profile.release]
+panic = "abort"
+
+# argon2 is unusably slow unoptimised; keep debug tests fast.
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3

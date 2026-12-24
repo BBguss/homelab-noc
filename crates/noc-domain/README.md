@@ -1,0 +1,1 @@
+Pure domain core of noc-rs: event and host models, severities, journald classification (outage, kernel, AppArmor, SSH, network, systemd), the fold window, alert rules and transitions, and time formatting. It depends only on serde, regex and jiff, and performs no I/O, clock reads or async work; every time zone and timestamp is passed in, which keeps replay deterministic.

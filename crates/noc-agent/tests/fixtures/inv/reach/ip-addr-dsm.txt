@@ -1,0 +1,9 @@
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+1: lo    inet6 ::1/128 scope host \       valid_lft forever preferred_lft forever
+3: eth0    inet 192.0.2.10/24 brd 192.0.2.255 scope global eth0\       valid_lft forever preferred_lft forever
+3: eth0    inet6 2001:db8::10/64 scope global dynamic \       valid_lft 2591998sec preferred_lft 604798sec
+3: eth0    inet6 fe80::211:32ff:fe00:1/64 scope link \       valid_lft forever preferred_lft forever
+5: tailscale0    inet 198.51.100.7/32 scope global tailscale0\       valid_lft forever preferred_lft forever
+5: tailscale0    inet6 fd7a:115c:a1e0::1/128 scope global \       valid_lft forever preferred_lft forever
+6: tun0    inet 10.8.0.2 peer 10.8.0.1/32 scope global tun0\       valid_lft forever preferred_lft forever
+16: docker0    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0\       valid_lft forever preferred_lft forever

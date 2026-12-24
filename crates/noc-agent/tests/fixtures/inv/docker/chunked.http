@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+Content-Type: application/json
+Transfer-Encoding: chunked
+
+7
+{"a": [
+A;ext=1
+1, 2, 3], 
+9
+"b": "ok"
+1
+}
+0
+

@@ -1,0 +1,35 @@
+# dmidecode 3.5
+Getting SMBIOS data from sysfs.
+SMBIOS 3.3.0 present.
+
+Handle 0x0011, DMI type 17, 92 bytes
+Memory Device
+	Array Handle: 0x000F
+	Total Width: 64 bits
+	Size: 16 GB
+	Form Factor: DIMM
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL A
+	Type: DDR4
+	Speed: 3200 MT/s
+	Manufacturer: Example Corp
+	Part Number: EX-16G-3200      
+	Configured Memory Speed: 2933 MT/s
+
+Handle 0x0012, DMI type 17, 92 bytes
+Memory Device
+	Size: No Module Installed
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL A
+	Type: Unknown
+
+Handle 0x0013, DMI type 17, 92 bytes
+Memory Device
+	Size: 16384 MB
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL B
+	Type: DDR4
+	Speed: 3200 MT/s
+	Manufacturer: Unknown
+	Part Number: Not Specified
+	Configured Memory Speed: Unknown

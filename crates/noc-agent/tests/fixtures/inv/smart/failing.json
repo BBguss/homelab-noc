@@ -1,0 +1,17 @@
+{
+  "json_format_version": [1, 0],
+  "smartctl": {"version": [7, 4], "exit_status": 8},
+  "device": {"name": "/dev/sdd", "info_name": "/dev/sdd [SAT]", "type": "sat", "protocol": "ATA"},
+  "model_name": "Example HDD 2TB",
+  "serial_number": "SN0000000004",
+  "smart_status": {"passed": false},
+  "ata_smart_attributes": {
+    "revision": 16,
+    "table": [
+      {"id": 5, "name": "Reallocated_Sector_Ct", "value": 1, "worst": 1, "thresh": 36, "when_failed": "now", "raw": {"value": 4080, "string": "4080"}},
+      {"id": 197, "name": "Current_Pending_Sector", "value": 100, "worst": 100, "thresh": 0, "raw": {"value": 120, "string": "120"}}
+    ]
+  },
+  "power_on_time": {"hours": 40001},
+  "temperature": {"current": 45}
+}
