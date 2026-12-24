@@ -154,7 +154,7 @@ img { display: block; width: 100%; height: auto; }
 .inst li p { margin-bottom: 16px; max-width: 64ch; }
 .head .pre strong { display: block; color: var(--ink); }
 .cmd { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; background: var(--code); color: var(--code-ink); border-radius: 10px; }
-.cmd pre { margin: 0; padding: 18px 20px; overflow-x: auto; font-size: 15px; line-height: 1.7; }
+.cmd pre { margin: 0; padding: 18px 20px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.7; }
 .copy { margin: 9px 9px 9px 0; min-height: 44px; padding: 0 14px; font: 600 15px/1 'Atkinson Next', sans-serif; color: inherit; background: none; border: 1px solid #6d7aa3; border-radius: 7px; cursor: pointer; }
 .copy:hover { background: #3a4670; }
 .os .cmd { margin-top: 14px; } .os .win, #os-win:checked ~ .nix { display: none; } #os-win:checked ~ .win { display: grid; }

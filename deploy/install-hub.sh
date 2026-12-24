@@ -28,7 +28,7 @@ uninstall() {
 }
 
 fetch() { # name: download into $tmp and check it
-  curl -fsSL --retry 3 -o "$tmp/$1" "$BASE/$1" || die "download failed: $BASE/$1"
+  curl -fsSL --connect-timeout 20 --retry 3 -o "$tmp/$1" "$BASE/$1" || die "download failed: $BASE/$1"
   want=$(awk -v f="$1" '$2 == f || $2 == "*" f { print $1 }' "$tmp/SHA256SUMS")
   [ -n "$want" ] || die "$1 is not listed in SHA256SUMS"
   [ "$(sha256sum "$tmp/$1" | cut -d ' ' -f 1)" = "$want" ] || die "checksum of $1 does not match; nothing was installed"
@@ -118,7 +118,7 @@ main() {
   tmp=$(mktemp -d)
   trap 'rm -rf "$tmp" "$BIN.new"' EXIT
   echo "== download NOC (linux-$arch, and the agents for other systems)"
-  curl -fsSL --retry 3 -o "$tmp/SHA256SUMS" "$BASE/SHA256SUMS" || die "download failed: $BASE/SHA256SUMS"
+  curl -fsSL --connect-timeout 20 --retry 3 -o "$tmp/SHA256SUMS" "$BASE/SHA256SUMS" || die "download failed: $BASE/SHA256SUMS"
   for f in $FILES; do fetch "$f"; done
   # Not run from /tmp: it is often mounted noexec.
   install -d -m 0755 /usr/local/bin
