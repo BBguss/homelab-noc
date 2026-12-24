@@ -4,3 +4,4 @@ testdata-private/
 __pycache__/
 .claude/worktrees/
 .intentionally-empty-file.o
+/dist/

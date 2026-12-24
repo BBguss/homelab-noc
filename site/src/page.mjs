@@ -6,6 +6,12 @@ const cmd = (t, text, cls = '') => `<div class="cmd ${cls}"><pre tabindex="0"><c
 const mail = (t, c) => `mailto:${e(c.contactEmail)}?subject=${encodeURIComponent(t.mailSubject)}`;
 const faqItems = (t, c) => (c.releaseUrl ? t.faq.items : [...t.faq.items, [t.faq.whenQ, t.faq.whenA]]);
 
+const files = (t, c, d = t.inst.dl) => `<div class="files" id="download"><h3>${e(d.h)}</h3><p>${e(d.p)}</p>
+  <table><thead><tr>${d.cols.map((x) => `<th scope="col">${e(x)}</th>`).join('')}</tr></thead><tbody>
+  ${d.rows.map(([os, f, has]) => `<tr><th scope="row">${e(os)}</th><td><a href="${e(c.releaseUrl)}/download/${f}">${f}</a></td><td>${e(has)}</td></tr>`).join('\n  ')}
+  </tbody></table>
+  <p><a href="${e(c.releaseUrl)}">${e(d.all)}</a></p></div>`;
+
 export function shell(t, c, { title, desc, path, body, ld = [], index = true, cls = '' }) {
   const abs = (p) => c.url + p, robots = c.published && index ? '' : '<meta name="robots" content="noindex">\n';
   const nav = t.nav.map(([h, l]) => `<li><a href="${path === t.path ? h : t.path + h}">${e(l)}</a></li>`).join('') + (c.repoUrl ? `<li><a href="${e(c.repoUrl)}">${e(t.source)}</a></li>` : '') + (c.signInUrl ? `<li><a href="${e(c.signInUrl)}">${e(t.signIn)}</a></li>` : '');
@@ -124,14 +130,15 @@ export function landing(t, c) {
 </div></section>
 
 <section class="inst" id="install"><div class="wrap">
-  <div class="head"><h2>${e(t.inst.h)}</h2>${c.releaseUrl ? `<p><a class="btn" href="${e(c.releaseUrl)}">${e(t.inst.dl)}</a></p>` : `<p class="pre"><strong>${e(t.inst.preH)}</strong>${e(t.inst.pre)}</p>`}</div>
+  <div class="head"><h2>${e(t.inst.h)}</h2>${c.releaseUrl ? `<p>${e(t.inst.p)}</p>` : `<p class="pre"><strong>${e(t.inst.preH)}</strong>${e(t.inst.pre)}</p>`}</div>
   <ol>
-    <li><h3>${e(s[0][0])}</h3><div><p>${e(s[0][1])}</p>${cmd(t, s[0][2])}</div></li>
+    <li><h3>${e(s[0][0])}</h3><div><p>${e(s[0][1])}</p>${cmd(t, c.releaseUrl ? `curl -fsSL ${c.releaseUrl}/download/install-hub.sh | sudo sh` : s[0][2])}</div></li>
     <li><h3>${e(s[1][0])}</h3><div><p>${e(s[1][1])}</p>${cmd(t, s[1][2])}</div></li>
     <li><h3>${e(s[2][0])}</h3><div><p>${e(s[2][1])}</p>
       <fieldset class="os"><legend>${e(t.inst.os)}</legend><input type="radio" name="os" id="os-nix" checked><label for="os-nix">${e(t.inst.nix)}</label><input type="radio" name="os" id="os-win"><label for="os-win">${e(t.inst.win)}</label>${cmd(t, t.inst.nixCmd, 'nix')}${cmd(t, t.inst.winCmd, 'win')}</fieldset></div></li>
   </ol>
   <p class="note">${e(t.inst.req)}</p>
+  ${c.releaseUrl ? files(t, c) : ''}
 </div></section>
 
 <section class="cmp" id="compare"><div class="wrap">

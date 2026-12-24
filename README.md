@@ -53,7 +53,20 @@ Alerts go to **Telegram, Discord, ntfy, email or a webhook**, with quiet hours, 
 
 ## Quick start
 
-**Status: 2.0 alpha.** There are no ready-made downloads yet, so build it from source. You need [Rust](https://rustup.rs) and a C compiler; the web UI has no build step.
+On a Linux machine that is always on (amd64 or arm64 with systemd, for example a mini PC or a Raspberry Pi):
+
+```sh
+curl -fsSL https://github.com/BBguss/homelab-noc/releases/latest/download/install-hub.sh | sudo sh
+```
+
+1. Open the address it prints, enter the setup code and choose a password. The hub machine is already being watched.
+2. On **Access & agents**, create an install command and run it on the next machine you want to watch.
+
+[The script](deploy/install-hub.sh) checks every download against `SHA256SUMS`. Run it again to update; add `-s -- --uninstall` after `sudo sh` to remove NOC. Single files for Linux, macOS and Windows are on the [releases page](https://github.com/BBguss/homelab-noc/releases/latest). Version 2.0 is in alpha.
+
+### Build from source
+
+You need [Rust](https://rustup.rs) and a C compiler; the web UI has no build step.
 
 ```sh
 git clone https://github.com/BBguss/homelab-noc.git
@@ -63,9 +76,7 @@ sudo install -m 0755 target/release/noc /usr/local/bin/noc
 sudo noc hub
 ```
 
-1. Open `http://<hub>:5195`, enter the setup code from the terminal and choose a password.
-2. On **Access & agents**, create an install command and run it on the machine you want to watch.
-3. To keep the hub running, use the example unit [`deploy/noc-hub.service`](deploy/noc-hub.service).
+To keep the hub running, use the example unit [`deploy/noc-hub.service`](deploy/noc-hub.service). `scripts/release.sh` builds the files of a release.
 
 The hub hands out its own binary to other Linux machines of the same type. If their system is older than the hub's, build a static one instead: `--target x86_64-unknown-linux-musl`. For an agent without the hub (macOS, Windows, small devices), add `--no-default-features`.
 
