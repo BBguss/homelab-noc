@@ -1,9 +1,46 @@
-//! Facts about the client: whether its address may use the PIN, and a short device label.
-use std::net::IpAddr;
+//! Facts about the client: its real address, whether that is nearby (and may use the PIN), and
+//! a short device label.
+use axum::http::HeaderMap;
+use std::net::{IpAddr, Ipv4Addr};
 
-/// PIN sign-in is only for nearby clients: loopback, RFC 1918, CGNAT/Tailscale 100.64.0.0/10,
-/// and IPv6 ULA fc00::/7. v4-mapped IPv6 peers are judged as IPv4.
+/// Stands for "came through a proxy that did not say from where": never nearby.
+const UNKNOWN: IpAddr = IpAddr::V4(Ipv4Addr::UNSPECIFIED);
+
+/// The visitor's address. A tunnel or reverse proxy on the hub machine connects from loopback,
+/// so its word is taken: `CF-Connecting-IP` (Cloudflare), else the last `X-Forwarded-For` entry
+/// (the one the proxy itself added). From any other peer these headers prove nothing except that
+/// the peer may not be the visitor, so the address becomes unknown.
+pub fn real_ip(peer: IpAddr, h: &HeaderMap) -> IpAddr {
+    let peer = peer.to_canonical();
+    let cf = h.get("cf-connecting-ip");
+    let xff = h.get_all("x-forwarded-for").iter().next_back();
+    if cf.is_none() && xff.is_none() && !h.contains_key("forwarded") {
+        return peer;
+    }
+    if !peer.is_loopback() {
+        return UNKNOWN;
+    }
+    let parse = |s: &str| s.trim().parse::<IpAddr>().ok().map(|ip| ip.to_canonical());
+    match cf {
+        // Cloudflare only ever sees public addresses; a nearby one is made up.
+        Some(v) => v.to_str().ok().and_then(parse).filter(|ip| !nearby(*ip)),
+        None => xff
+            .and_then(|v| v.to_str().ok())
+            .and_then(|s| s.rsplit(',').next())
+            .and_then(parse)
+            .filter(|ip| !ip.is_loopback()),
+    }
+    .unwrap_or(UNKNOWN)
+}
+
+/// PIN sign-in is only for nearby clients.
 pub fn pin_allowed(ip: IpAddr) -> bool {
+    nearby(ip)
+}
+
+/// Loopback, RFC 1918, CGNAT/Tailscale 100.64.0.0/10, and IPv6 ULA fc00::/7. v4-mapped IPv6
+/// peers are judged as IPv4.
+pub fn nearby(ip: IpAddr) -> bool {
     match ip.to_canonical() {
         IpAddr::V4(v4) => {
             let o = v4.octets();
@@ -56,6 +93,43 @@ pub fn device(ua: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn real_address_behind_a_proxy() {
+        let real = |peer: &str, hs: &[(&'static str, &str)]| {
+            let mut h = HeaderMap::new();
+            for (k, v) in hs {
+                h.append(*k, v.parse().unwrap());
+            }
+            real_ip(peer.parse().unwrap(), &h).to_string()
+        };
+        let cf = "cf-connecting-ip";
+        let xff = "x-forwarded-for";
+        assert_eq!(real("192.168.1.9", &[]), "192.168.1.9");
+        assert_eq!(real("127.0.0.1", &[]), "127.0.0.1");
+        assert_eq!(
+            real(
+                "::ffff:127.0.0.1",
+                &[(cf, "203.0.113.7"), (xff, "10.0.0.1")]
+            ),
+            "203.0.113.7"
+        );
+        // the visitor can write the first entries, the proxy writes the last one
+        assert_eq!(
+            real("127.0.0.1", &[(xff, "127.0.0.1, 192.168.1.4")]),
+            "192.168.1.4"
+        );
+        for (peer, h) in [
+            ("127.0.0.1", (cf, "192.168.1.4")),
+            ("127.0.0.1", (cf, "junk")),
+            ("127.0.0.1", (xff, "127.0.0.1")),
+            ("127.0.0.1", ("forwarded", "for=192.168.1.4")),
+            ("192.168.1.9", (cf, "203.0.113.7")),
+        ] {
+            assert_eq!(real(peer, &[h]), "0.0.0.0", "{peer} {h:?}");
+        }
+        assert!(!pin_allowed(UNKNOWN));
+    }
 
     fn ip(s: &str) -> IpAddr {
         s.parse().unwrap()

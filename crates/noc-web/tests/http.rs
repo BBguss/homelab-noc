@@ -1220,3 +1220,84 @@ async fn public_pages_greet_visitors_and_leave_the_dashboard_alone() {
     let (code, _, body) = ask(page.body(Body::empty()).unwrap()).await;
     assert_eq!((code, body.as_str()), (StatusCode::NOT_FOUND, "LOST"));
 }
+
+/// A request as the Cloudflare tunnel on the hub machine passes it on.
+fn via_tunnel(mut r: Request<Body>, visitor: &str) -> Request<Body> {
+    r.headers_mut()
+        .insert("cf-connecting-ip", visitor.parse().unwrap());
+    r
+}
+
+#[tokio::test]
+async fn tunnel_visitors_are_judged_by_their_own_address() {
+    let d = tempfile::tempdir().unwrap();
+    let (a, t) = app_full("127.0.0.1:1", "127.0.0.0/8", d.path());
+    configure(&t, Some("482913"));
+    let send = |r| a.clone().oneshot(r);
+    let pin = || login(r#"{"pin":"482913"}"#);
+
+    // the PIN is not for the internet, whatever the visitor claims
+    for v in ["203.0.113.7", "192.168.1.4", "127.0.0.1", "x"] {
+        let r = send(via_tunnel(pin(), v)).await.unwrap();
+        assert_eq!(r.status(), StatusCode::FORBIDDEN, "{v}");
+    }
+    let r = send(via_tunnel(get("/api/auth/state", None), "203.0.113.7")).await;
+    assert_eq!(json_of(r.unwrap()).await["pin_allowed_here"], false);
+
+    // one visitor locks only itself out
+    for _ in 0..5 {
+        send(via_tunnel(login(&pw_body("bad guess 123")), "203.0.113.7"))
+            .await
+            .unwrap();
+    }
+    let r = send(via_tunnel(login(&pw_body(PW)), "203.0.113.7")).await;
+    assert_eq!(r.unwrap().status(), StatusCode::TOO_MANY_REQUESTS);
+    let r = send(via_tunnel(login(&pw_body(PW)), "203.0.113.8")).await;
+    assert_eq!(r.unwrap().status(), StatusCode::NO_CONTENT);
+    assert_eq!(
+        send(pin()).await.unwrap().status(),
+        StatusCode::NO_CONTENT,
+        "on the hub itself"
+    );
+    assert!(
+        auth_events(&t)
+            .iter()
+            .any(|e| e.params["ip"] == "203.0.113.7")
+    );
+}
+
+#[tokio::test]
+async fn parallel_guesses_do_not_slip_past_the_lock() {
+    let (a, t) = app();
+    configure(&t, None);
+    let rs = futures_join((0..40).map(|_| {
+        let a = a.clone();
+        tokio::spawn(async move { a.oneshot(login(&pw_body("bad guess 123"))).await.unwrap() })
+    }))
+    .await;
+    let checked = auth_events(&t)
+        .iter()
+        .filter(|e| e.code.as_deref() == Some("auth.login_failed"))
+        .count();
+    assert_eq!(checked, 5);
+    let refused = rs
+        .iter()
+        .filter(|r| r.status() == StatusCode::TOO_MANY_REQUESTS)
+        .count();
+    assert_eq!(refused, 36);
+}
+
+async fn futures_join<T>(it: impl Iterator<Item = tokio::task::JoinHandle<T>>) -> Vec<T> {
+    let mut out = Vec::new();
+    for h in it.collect::<Vec<_>>() {
+        out.push(h.await.unwrap());
+    }
+    out
+}
+
+#[tokio::test]
+async fn login_page_is_not_indexed() {
+    let (a, _t) = app();
+    let r = a.oneshot(get("/login", None)).await.unwrap();
+    assert_eq!(r.headers()["x-robots-tag"], "noindex");
+}

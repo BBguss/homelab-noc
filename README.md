@@ -99,6 +99,8 @@ Some people run NOC next to one of the others.
 
 By default `/` leads to the sign-in page. If `<data>/site/index.html` exists (or the folder given with `--site-dir`), visitors who are not signed in see those static pages instead; the dashboard stays at `/login`. The [NOC website](https://noc.kroombox.online) in [`site/`](site) is served this way: edit `site/site.config.json`, run `node site/build.mjs` and copy `site/dist/`.
 
+Sign-in is locked per address after 5 failures: 15 minutes at first, then 1, 6 and 24 hours. All internet visitors together get 60 failures an hour; your own network is not held by that. The PIN works only from your own network, also when the hub is behind a Cloudflare tunnel or a reverse proxy on the same machine (the proxy must send `CF-Connecting-IP` or `X-Forwarded-For`).
+
 ## Develop
 
 ```sh

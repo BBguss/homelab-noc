@@ -2,7 +2,8 @@
 //! (sessions, password, PIN). Errors are JSON `{"error": "<code>"}`; a locked client gets 429
 //! `{"error": "locked", "retry_after": <s>}`. Every attempt becomes an AUTH hub event; secrets
 //! never reach the log or the events.
-use crate::auth::{COOKIE_NAME, SetupError, client, creds, lockout};
+use crate::auth::lockout::Attempt;
+use crate::auth::{COOKIE_NAME, SetupError, client, creds};
 use crate::routes::{App, json_body, json_response, server_error, session_cookies, unauthorized};
 use axum::body::Body;
 use axum::extract::{ConnectInfo, State};
@@ -13,6 +14,8 @@ use noc_domain::event::Fields;
 use noc_domain::severity::{Category, Severity};
 use serde::{Deserialize, Serialize};
 use std::net::{IpAddr, SocketAddr};
+use std::sync::{Arc, LazyLock};
+use tokio::sync::Semaphore;
 
 /// Browser-side cookie lifetime; the server decides when a session really ends (30 days idle).
 const COOKIE_MAX_AGE_S: i64 = 400 * 24 * 3600;
@@ -52,21 +55,32 @@ fn record(a: &App, code: &str, sev: Severity, msg: String, params: &[(&str, &str
     a.hub().record(Category::Auth, sev, code, msg, p, now);
 }
 
-/// Seconds the IP must still wait, if locked.
+/// Seconds the client must still wait, if locked.
 fn locked_for(a: &App, ip: IpAddr) -> Option<i64> {
     let now = a.now_ms();
     a.cfg.auth.lockout().locked(ip, now)
 }
 
-/// A failed secret check: count it, log and record it, maybe lock the IP, slow down under the
-/// global backoff. Returns `resp`, or 429 when this attempt locked the IP.
-async fn failed(a: &App, peer: SocketAddr, method: &str, resp: Response) -> Response {
-    let ip = peer.ip();
+/// Count an attempt right before its secret is checked. `Err` is the 429 to send instead.
+fn attempt(a: &App, ip: IpAddr) -> Result<Attempt, Box<Response>> {
     let now = a.now_ms();
-    let lockout::Fail {
-        locked: lock,
+    let r = a.cfg.auth.lockout().attempt(ip, now);
+    r.map_err(|s| Box::new(locked(s)))
+}
+
+/// The secret was wrong: log and record it, slow down when there are many. Returns `resp`, or
+/// 429 when this attempt locked the client.
+async fn failed(
+    a: &App,
+    peer: SocketAddr,
+    method: &str,
+    Attempt {
+        locks: lock,
         backoff,
-    } = a.cfg.auth.lockout().fail(ip, now);
+    }: Attempt,
+    resp: Response,
+) -> Response {
+    let ip = peer.ip();
     let ips = ip.to_string();
     tracing::warn!("login failed from {peer} ({method})");
     record(
@@ -76,8 +90,8 @@ async fn failed(a: &App, peer: SocketAddr, method: &str, resp: Response) -> Resp
         format!("Dashboard sign-in failed from {ip} ({method})"),
         &[("ip", &ips), ("method", method)],
     );
-    if lock.is_some() {
-        let minutes = (lockout::LOCK_MS / 60_000).to_string();
+    if let Some(s) = lock {
+        let minutes = (s / 60).to_string();
         tracing::warn!("login locked for {ip} ({minutes} min)");
         record(
             a,
@@ -96,11 +110,20 @@ async fn failed(a: &App, peer: SocketAddr, method: &str, resp: Response) -> Resp
     }
 }
 
-/// argon2 verification on the blocking pool.
+/// argon2 verification on the blocking pool, two at a time: each takes about 19 MB and a core,
+/// so a flood of sign-ins must not run them all at once.
 async fn verify(secret: String, phc: String) -> bool {
-    tokio::task::spawn_blocking(move || creds::verify(&secret, &phc))
-        .await
-        .unwrap_or(false)
+    static SLOTS: LazyLock<Arc<Semaphore>> = LazyLock::new(|| Arc::new(Semaphore::new(2)));
+    let Ok(slot) = SLOTS.clone().acquire_owned().await else {
+        return false;
+    };
+    tokio::task::spawn_blocking(move || {
+        // Held until the work ends, also when the client hangs up.
+        let _slot = slot;
+        creds::verify(&secret, &phc)
+    })
+    .await
+    .unwrap_or(false)
 }
 
 /// Create a session for the caller and answer 204 with its cookie.
@@ -177,9 +200,15 @@ pub(crate) async fn setup(
         return locked(s);
     }
     let b: SetupBody = json_body(body).await;
+    let n = match attempt(&a, ip) {
+        Ok(n) => n,
+        Err(r) => return *r,
+    };
     if !a.cfg.auth.code_ok(&b.code) {
-        return failed(&a, peer, "setup", err(StatusCode::FORBIDDEN, "bad_code")).await;
+        return failed(&a, peer, "setup", n, err(StatusCode::FORBIDDEN, "bad_code")).await;
     }
+    // The code was right; what can still fail is not a guess.
+    a.cfg.auth.lockout().success(ip);
     let pin = b.pin.filter(|p| !p.is_empty());
     let with_pin = pin.is_some();
     let (auth, now) = (a.cfg.auth.clone(), a.now_ms());
@@ -191,13 +220,12 @@ pub(crate) async fn setup(
         Ok(()) => {}
         Err(SetupError::Configured) => return err(StatusCode::CONFLICT, "configured"),
         Err(SetupError::BadCode) => {
-            return failed(&a, peer, "setup", err(StatusCode::FORBIDDEN, "bad_code")).await;
+            return failed(&a, peer, "setup", n, err(StatusCode::FORBIDDEN, "bad_code")).await;
         }
         Err(SetupError::WeakPassword) => return err(StatusCode::BAD_REQUEST, "weak_password"),
         Err(SetupError::BadPin) => return err(StatusCode::BAD_REQUEST, "bad_pin"),
         Err(SetupError::Io(e)) => return server_error("setup", &anyhow::anyhow!(e)),
     }
-    a.cfg.auth.lockout().success(ip);
     tracing::info!("admin password set up from {peer}");
     let ips = ip.to_string();
     record(
@@ -261,8 +289,19 @@ pub(crate) async fn login(
             auth.password_hash().unwrap_or_default(),
         ),
     };
+    let n = match attempt(&a, ip) {
+        Ok(n) => n,
+        Err(r) => return *r,
+    };
     if secret.is_empty() || !verify(secret, phc).await {
-        return failed(&a, peer, method, err(StatusCode::UNAUTHORIZED, "invalid")).await;
+        return failed(
+            &a,
+            peer,
+            method,
+            n,
+            err(StatusCode::UNAUTHORIZED, "invalid"),
+        )
+        .await;
     }
     auth.lockout().success(ip);
     let (resp, device) = match start_session(&a, &h, ip) {
@@ -358,14 +397,13 @@ pub(crate) async fn revoke(
 /// Re-check the admin password for an account change (counts toward the lockout).
 /// `Err` is the response to send.
 async fn reauth(a: &App, peer: SocketAddr, password: String) -> Result<(), Box<Response>> {
-    if let Some(s) = locked_for(a, peer.ip()) {
-        return Err(Box::new(locked(s)));
-    }
+    let n = attempt(a, peer.ip())?;
     let phc = a.cfg.auth.password_hash().unwrap_or_default();
     if password.is_empty() || !verify(password, phc).await {
-        let r = failed(a, peer, "reauth", err(StatusCode::FORBIDDEN, "invalid")).await;
+        let r = failed(a, peer, "reauth", n, err(StatusCode::FORBIDDEN, "invalid")).await;
         return Err(Box::new(r));
     }
+    a.cfg.auth.lockout().success(peer.ip());
     Ok(())
 }
 
@@ -389,10 +427,12 @@ pub(crate) async fn reauth_any(
     let Some(phc) = a.cfg.auth.pin_hash() else {
         return Err(Box::new(err(StatusCode::BAD_REQUEST, "pin_disabled")));
     };
+    let n = attempt(a, peer.ip())?;
     if !creds::pin_ok(&pin) || !verify(pin, phc).await {
-        let r = failed(a, peer, "reauth", err(StatusCode::FORBIDDEN, "invalid")).await;
+        let r = failed(a, peer, "reauth", n, err(StatusCode::FORBIDDEN, "invalid")).await;
         return Err(Box::new(r));
     }
+    a.cfg.auth.lockout().success(peer.ip());
     Ok(())
 }
 

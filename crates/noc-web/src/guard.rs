@@ -8,17 +8,21 @@ use std::sync::Arc;
 
 pub const CSP: &str = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
 
-/// CIDR allowlist (v4-mapped peers are canonicalised first) plus security headers.
+/// CIDR allowlist (v4-mapped peers are canonicalised first) plus security headers. Handlers get
+/// the visitor's real address as `ConnectInfo`, also behind a tunnel or proxy on this machine.
 pub async fn guard(
     State(cfg): State<Arc<WebConfig>>,
     ConnectInfo(peer): ConnectInfo<SocketAddr>,
-    req: Request,
+    mut req: Request,
     next: Next,
 ) -> Response {
     let ip = peer.ip().to_canonical();
     if !cfg.allow.iter().any(|n| n.contains(&ip)) {
         return (StatusCode::FORBIDDEN, "forbidden\n").into_response();
     }
+    let real = crate::auth::client::real_ip(ip, req.headers());
+    req.extensions_mut()
+        .insert(ConnectInfo(SocketAddr::new(real, peer.port())));
     let mut res = next.run(req).await;
     let h = res.headers_mut();
     h.insert(

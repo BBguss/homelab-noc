@@ -6,6 +6,8 @@ import { waitText, startMode, loginError, setupProblem, accountError } from '../
 const en = JSON.parse(fs.readFileSync(new URL('../i18n/en.json', import.meta.url), 'utf8'));
 
 test('waitText: m:ss countdown', () => {
+  assert.equal(waitText(86400), '24:00:00');
+  assert.equal(waitText(3661), '1:01:01');
   assert.equal(waitText(900), '15:00');
   assert.equal(waitText(61), '1:01');
   assert.equal(waitText(0.2), '0:01');

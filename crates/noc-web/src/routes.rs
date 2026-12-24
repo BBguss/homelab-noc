@@ -154,7 +154,7 @@ pub fn router_all(
         .route("/install.sh", get(install_sh))
         .route("/install.ps1", get(install_ps1))
         .route("/dl/{name}", get(download_agent))
-        .route("/login", get(|| async { assets::html("login.html") }))
+        .route("/login", get(login_page))
         .merge(crate::notify::routes())
         .merge(crate::layout::routes())
         .merge(crate::hostprefs::routes())
@@ -168,6 +168,16 @@ pub fn router_all(
         .fallback(fallback)
         .layer(middleware::from_fn_with_state(cfg, guard::guard))
         .with_state(app)
+}
+
+/// Reached by typing the address only: nothing links to it and search engines skip it.
+async fn login_page() -> Response {
+    let mut r = assets::html("login.html").into_response();
+    r.headers_mut().insert(
+        "x-robots-tag",
+        axum::http::HeaderValue::from_static("noindex"),
+    );
+    r
 }
 
 pub(crate) fn text(code: StatusCode, msg: &'static str) -> Response {

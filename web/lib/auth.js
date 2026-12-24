@@ -4,10 +4,13 @@
 // client gets 429 {error: 'locked', retry_after: <s>}; /api/login answers 409 {setup: true}
 // while the hub is not set up yet.
 
-// "m:ss" for a lockout countdown (at least 0:01 while still locked).
+// "m:ss" ("h:mm:ss" from an hour on) for a lockout countdown (at least 0:01 while still locked).
 export function waitText(secs) {
   const s = Math.max(0, Math.ceil(Number(secs) || 0));
-  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  const two = (n) => String(n).padStart(2, '0');
+  const h = Math.floor(s / 3600);
+  const m = Math.floor(s / 60) % 60;
+  return (h ? h + ':' + two(m) : m) + ':' + two(s % 60);
 }
 
 export const PIN_RE = /^[0-9]{6}$/;
